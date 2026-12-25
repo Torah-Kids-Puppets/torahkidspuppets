@@ -14,19 +14,24 @@ if (ds) {
   const s = d.s.find(([f]) => f >= iso);
   if (s) {
     const n = s[1][0], [, resumen, dibujo, video] = d.p[n - 1], x = (k) => $(`[data-s=${k}]`);
-    x('nombre').textContent = s[1].map((i) => d.p[i - 1][0]).join(' y '); x('resumen').textContent = resumen; x('mini').src = `/media/mini/${dibujo}.webp`;
+    x('nombre').textContent = s[1].map((i) => d.p[i - 1][0]).join(' y ');
     x('fecha').textContent = 'Shabat ' + new Date(`${s[0]}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
-    x('leer').href = `${d.t}/aprender/parasha/${n}`; x('ver').hidden = !video; if (video) x('ver').href = `${d.t}/reproducir/${video}`;
+    x('hojas').href = `/pdf/semana/${s[1].map((i) => d.p[i - 1][2]).join('-')}.pdf`;
+    $$('[data-hoja]').forEach((i) => { i.src = `/media/semana/${dibujo}-${i.dataset.hoja}.webp`; });
+    if (x('leer')) {
+      x('resumen').textContent = resumen; x('mini').src = `/media/mini/${dibujo}.webp`;
+      x('leer').href = `${d.t}/aprender/parasha/${n}`; x('ver').hidden = !video; if (video) x('ver').href = `${d.t}/reproducir/${video}`;
+    }
   }
 }
 
 /* De viernes a la salida de Shabat, la semana se viste: ?shabat=vispera o ?shabat=shabat lo enseña cualquier día. */
-if (ds) import('/shabat.js').then(({ fase }) => {
+if ($('[data-s=saludo]')) import('/shabat.js').then(({ fase }) => {
   const p = new URLSearchParams(location.search).get('shabat');
   const ver = () => {
     const f = ['vispera', 'shabat', 'salida'].includes(p) ? p : fase(), h = $('[data-s=saludo]');
     if (f) document.documentElement.dataset.shabat = f; else delete document.documentElement.dataset.shabat;
-    h.hidden = !f; h.textContent = f === 'salida' ? 'Shavua Tov' : 'Shabat Shalom'; $('[data-s=imprimir]').hidden = f === 'shabat';
+    h.hidden = !f; h.textContent = f === 'salida' ? 'Shavua Tov' : 'Shabat Shalom'; $('[data-s=hojas]').hidden = f === 'shabat';
   };
   ver(); setInterval(ver, 30000);
 }).catch(() => {});

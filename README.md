@@ -15,4 +15,4 @@ Es un sitio estático. Se publica la carpeta `sitio/` tal cual, sin instalar nad
 
 De viernes a la salida de Shabat, la portada saluda con el mismo horario de TKP+ (`sitio/shabat.js` sale de su `src/lib/fase.ts` al correr `datos.ts`).
 
-Los PDF están en TKP+ (`public/imprimibles`) y desde aquí solo se enlazan. Las direcciones anteriores (torahkidspuppetsapp.vercel.app y torah-kids-puppets.github.io) siguen mandando a TKP+ desde su propio repositorio.
+Los PDF están en TKP+ (`public/imprimibles`) y desde aquí se abren con la dirección `/pdf/…` (ver `vercel.json`), sin salir del sitio. Las direcciones anteriores (torahkidspuppetsapp.vercel.app y torah-kids-puppets.github.io) siguen mandando a TKP+ desde su propio repositorio.

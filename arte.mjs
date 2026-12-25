@@ -21,6 +21,12 @@ await sharp(K + 'fila-1-columna-2 (2).png').webp({ quality: 82 }).toFile(M + 'to
 await sharp(K + 'Gemini_Generated_Image_vjnq1xvjnq1xvjnq.png').extract({ left: 0, top: 0, width: 3400, height: 1090 }).resize(1800).webp({ quality: 78 }).toFile(M + 'todos.webp');
 // Los dibujos vienen de TKP+.
 import fs from 'node:fs';
+// Las cinco hojas de cada parashá, en chico: 0 la mesa, 1 la escena, 2 el retrato, 3 unir y 4 la sopa.
+fs.mkdirSync(`${M}semana`, { recursive: true });
+for (const f of fs.readdirSync('public/media/colorear/mesa')) {
+  const id = f.slice(0, -5); fs.copyFileSync(`public/media/colorear/mesa/${f}`, `${M}semana/${id}-0.webp`);
+  for (const n of [1, 2, 3, 4]) await sharp(`public/media/colorear/hoja/${id}${n > 1 ? `-${n}` : ''}.png`).resize(320).webp({ quality: 66 }).toFile(`${M}semana/${id}-${n}.webp`);
+}
 for (const f of fs.readdirSync('public/media/colorear/mini')) fs.copyFileSync(`public/media/colorear/mini/${f}`, `${M}mini/${f}`);
 for (const x of ['noaj', 'shabat', 'beshalaj', 'purim']) fs.copyFileSync(`public/media/colorear/hoja/${x}-2.png`, `${M}hoja/${x}-2.png`);
 for (const x of ['noaj', 'shabat', 'beshalaj', 'purim']) await sharp(`${M}hoja/${x}-2.png`).resize(240).webp({ quality: 74 }).toFile(`${M}hoja/${x}-mini.webp`);
