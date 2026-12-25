@@ -35,16 +35,11 @@ ${ruta === '/404' ? '<meta name="robots" content="noindex">' : `<link rel="canon
 /* Piezas que se repiten */
 const cafe = () => (C.cafe ? `<a class="boton" href="${C.cafe}" ${fuera}>Invitarle un café</a>` : '<p class="pronto">Muy pronto podrás hacerlo desde aquí.</p>');
 const hoy = new Date().toISOString().slice(0, 10); const s = D.semanas.find((x) => x.f >= hoy) ?? D.semanas[0]; const p = D.parashot[s.n[0] - 1];
-// Los PDF viven en TKP+, pero se abren desde este mismo sitio (vercel.json, /pdf).
-const pdfDe = (d) => d.pdf.replace('/imprimibles/', '/pdf/');
-const semanal = `/pdf/semana/${s.n.map((n) => D.parashot[n - 1].dibujo).join('-')}.pdf`;
-const semanaJson = `<script type="application/json" id="datos-semana">${JSON.stringify({ t: T, s: D.semanas.map((x) => [x.f, x.n]), p: D.parashot.map((x) => [x.nombre, x.resumen, x.dibujo, x.video]) }).replace(/</g, '\\u003c')}</script>`;
-const HOJAS = [['0', 'Para la mesa'], ['1', 'La escena'], ['2', 'El retrato'], ['3', 'Une'], ['4', 'Sopa de letras']];
 const semana = `<section class="semana" id="semana"><div class="dentro">
 <div class="hojas" aria-hidden="true">${img(`/media/mini/${p.dibujo}.webp`, 420, 544, '', 'loading="lazy" data-s="mini"')}</div>
-<div><p class="saludo" data-s="saludo" hidden></p><h2>Este Shabat leemos <span data-s="nombre">${s.n.map((n) => D.parashot[n - 1].nombre).join(' y ')}</span></h2><p class="fecha" data-s="fecha">Shabat ${+s.f.slice(8)} de ${MESES[+s.f.slice(5, 7) - 1]}</p><p data-s="resumen">${p.resumen}</p>
-<div class="acciones"><a class="boton" data-s="leer" href="${T}/aprender/parasha/${p.n}">Leer la parashá</a><a class="boton claro" data-s="ver" href="${T}/reproducir/${p.video}"${p.video ? '' : ' hidden'}>Ver el episodio</a><a class="boton claro" data-s="hojas" href="${semanal}" ${fuera}>Imprimir las hojas</a></div></div></div>
-${semanaJson}</section>`;
+<div><h2>Este Shabat leemos <span data-s="nombre">${s.n.map((n) => D.parashot[n - 1].nombre).join(' y ')}</span></h2><p class="fecha" data-s="fecha">Shabat ${+s.f.slice(8)} de ${MESES[+s.f.slice(5, 7) - 1]}</p><p data-s="resumen">${p.resumen}</p>
+<div class="acciones"><a class="boton" data-s="leer" href="${T}/aprender/parasha/${p.n}">Leer la parashá</a><a class="boton claro" data-s="ver" href="${T}/reproducir/${p.video}"${p.video ? '' : ' hidden'}>Ver el episodio</a><a class="boton claro" href="${T}/aprender/shabat">Imprimir para la mesa</a></div></div></div>
+<script type="application/json" id="datos-semana">${JSON.stringify({ t: T, s: D.semanas.map((x) => [x.f, x.n]), p: D.parashot.map((x) => [x.nombre, x.resumen, x.dibujo, x.video]) }).replace(/</g, '\\u003c')}</script></section>`;
 const COLORES = [['Rojo', '#e5484d'], ['Naranja', '#ff9440'], ['Amarillo', '#ffd23f'], ['Verde', '#5aa84f'], ['Celeste', '#8fd3f2'], ['Azul', '#3a77c9'], ['Morado', '#8a5cc4'], ['Rosa', '#f79ac0'], ['Piel', '#e6b48f'], ['Café', '#7d4f30']];
 const MUESTRAS = [['noaj', 'Nóaj'], ['shabat', 'Shabat'], ['beshalaj', 'Beshalaj'], ['purim', 'Purim']];
 const pintar = `<section class="pinta"><div class="dentro">
@@ -72,7 +67,7 @@ const PASOS = [
   ['Empieza en el texto', 'Todo sale de la parashá, de una fiesta o de un relato de la tradición.', `<div class="papelito"><b lang="he" dir="rtl">בראשית</b><span>Bereshit</span></div>`],
   ['Se arma el lugar', 'El librero de Yosef, la cocina de Aharón y el estudio del doctor existen. Tienen sus libros, sus frascos y su propia luz.', `<div class="sets">${img('/media/set-yosef.webp', 1400, 788, 'El escenario de Yosef: un librero con libros, plantas y una ventana')}${img('/media/set-cocina.webp', 900, 982, 'La cocina de Aharón, con frascos de colores, miel y una jarra de leche')}${img('/media/set-doctor.webp', 900, 982, 'El estudio del Dr. Avraham, con luz azul y un árbol en flor')}</div>`],
   ['Los amigos la cuentan', 'Cada uno tiene su forma de ser. Yosef explica, Keter pregunta y Benny se confunde, y así la duda de un niño también cabe en la historia.', `<div class="trio">${cara('keter')}${cara('yosef')}${cara('benny')}</div>`],
-  ['Se vuelve algo para hacer', 'La misma historia pasa a un resumen, preguntas para la mesa, una palabra en hebreo y hojas para colorear y jugar.', `<div class="par">${img('/media/mini/noaj.webp', 420, 544)}${img('/media/mini/beshalaj.webp', 420, 544)}</div>`],
+  ['Se vuelve algo para hacer', 'La misma historia pasa a un resumen, preguntas para la mesa, una palabra en hebreo y un dibujo para colorear.', `<div class="par">${img('/media/mini/noaj.webp', 420, 544)}${img('/media/mini/beshalaj.webp', 420, 544)}</div>`],
   ['Sale para todos', 'Los episodios se publican en YouTube y en TKP+. No hay que crear una cuenta ni pagar.', img('/media/sala.webp', 1100, 828, 'Una sala con juguetes de madera y TKP+ en la televisión')],
 ];
 pagina('/proyecto', { titulo: 'El proyecto', desc: 'Quiénes somos, cómo nace un episodio y qué cuidamos en Torah Kids Puppets.', cuerpo: `
@@ -87,14 +82,12 @@ pagina('/proyecto', { titulo: 'El proyecto', desc: 'Quiénes somos, cómo nace u
 
 /* ---------- Imprimibles ---------- */
 const GRUPOS = [['Bereshit', '1-bereshit'], ['Shemot', '2-shemot'], ['Vayikrá', '3-vayikra'], ['Bamidbar', '4-bamidbar'], ['Devarim', '5-devarim'], ['Fiestas', '6-festividades'], ['Fechas especiales', '7-fechas-especiales']];
-pagina('/imprimibles', { titulo: 'Imprimibles', desc: `${D.cuentas.dibujos * 4} hojas gratis en PDF para colorear y jugar: cada parashá, las fiestas y las fechas especiales. Con español, inglés y hebreo.`, cuerpo: `
-<section class="titulo"><div class="dentro"><h1>Imprime, colorea y juega</h1><p>${D.cuentas.dibujos * 4} hojas en PDF, con español, inglés y hebreo. Cada fecha trae cuatro: la escena, un retrato con su palabra, un juego de unir y sopas de letras.</p></div></section>
-<section class="esta-semana"><div class="dentro"><header><div><h2>Las hojas de <span data-s="nombre">${s.n.map((n) => D.parashot[n - 1].nombre).join(' y ')}</span></h2><p data-s="fecha">Shabat ${+s.f.slice(8)} de ${MESES[+s.f.slice(5, 7) - 1]}</p></div><a class="boton" data-s="hojas" href="${semanal}" ${fuera}>Imprimir todas</a></header>
-<ul>${HOJAS.map(([n, t]) => `<li>${img(`/media/semana/${p.dibujo}-${n}.webp`, 320, 414, '', `data-hoja="${n}"`)}<span>${t}</span></li>`).join('')}</ul></div></section>
-${semanaJson}
+pagina('/imprimibles', { titulo: 'Imprimibles', desc: `${D.cuentas.dibujos} dibujos para colorear en PDF: uno por cada parashá, más las fiestas y fechas especiales. Con español, inglés y hebreo.`, cuerpo: `
+<section class="titulo"><div class="dentro"><h1>Imprime, colorea y platica</h1><p>${D.cuentas.dibujos} dibujos en PDF, con español, inglés y hebreo. Cada uno trae dos hojas: la escena y su palabra.</p></div></section>
 <section class="material"><div class="dentro"><nav class="saltos" aria-label="Elegir dibujos">${GRUPOS.map(([n, c]) => `<a href="#${c}">${n}</a>`).join('')}</nav>
-${GRUPOS.map(([n, c], i) => { const l = D.dibujos.filter((d) => d.grupo === i + 1); return `<section id="${c}"><header><h2>${n}</h2><a class="boton claro" href="/pdf/cuadernillo-${c}.pdf" ${fuera}>Las ${l.length * 4} hojas en un PDF</a></header><ul class="dibujos">${l.map((d) => `<li><a href="${pdfDe(d)}" ${fuera}>${img(`/media/mini/${d.id}.webp`, 420, 544)}<strong>${d.nombre}</strong><span>${d.escena}</span></a><a class="enlace" href="${T}/aprender/pintar/${d.id}?hoja=letras" aria-label="Sopa de letras de ${d.nombre} en la pantalla">Sopa de letras</a></li>`).join('')}</ul></section>`; }).join('')}
-</div></section>` });
+${GRUPOS.map(([n, c], i) => { const l = D.dibujos.filter((d) => d.grupo === i + 1); return `<section id="${c}"><header><h2>${n}</h2><a class="boton claro" href="${T}/imprimibles/cuadernillo-${c}.pdf" ${fuera}>Los ${l.length} en un PDF</a></header><ul class="dibujos">${l.map((d) => `<li><a href="${T}${d.pdf}" ${fuera}>${img(`/media/mini/${d.id}.webp`, 420, 544)}<strong>${d.nombre}</strong><span>${d.escena}</span></a></li>`).join('')}</ul></section>`; }).join('')}
+</div></section>
+<section class="cuenta mesa-shabat"><div class="dentro">${img('/media/mini/shabat.webp', 420, 544)}<div><h2>Una hoja para la mesa de Shabat</h2><p class="grande">Cambia sola cada semana. Trae el resumen de la parashá, preguntas para platicar y el dibujo.</p><a class="boton" href="${T}/aprender/shabat">Abrir la hoja de esta semana</a></div></div></section>` });
 
 /* ---------- Tienda ---------- */
 pagina('/tienda', { titulo: 'Tienda', desc: 'Los libros de Torah Kids Puppets.', cuerpo: C.libros.length
