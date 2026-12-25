@@ -20,6 +20,13 @@ if (ds) {
   }
 }
 
+/* Mientras dura Shabat el sitio descansa: saluda y no ofrece imprimir ni pintar. ?shabat=shabat lo enseña cualquier día. */
+import('/shabat.js').then(({ fase }) => {
+  const p = new URLSearchParams(location.search).get('shabat');
+  const ver = () => { document.documentElement.toggleAttribute('data-descanso', (p || fase()) === 'shabat'); };
+  ver(); setInterval(ver, 30000); document.addEventListener('visibilitychange', ver);
+}).catch(() => {});
+
 /* Pintar: cada toque llena la zona cerrada por líneas */
 const lienzo = $('#lienzo');
 if (lienzo) {

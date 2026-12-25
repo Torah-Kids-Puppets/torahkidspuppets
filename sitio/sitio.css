@@ -92,3 +92,7 @@ body::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; he
   .desde ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dibujos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 16px; } .semana .boton { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+/* Shabat */
+.saludo { font: 900 clamp(2rem, 1.4rem + 2vw, 3rem)/1 var(--titular); color: var(--cuero); margin-bottom: 14px; }
+html:not([data-descanso]) .solo-shabat, [data-descanso] :is(.pinta, .material, .mesa-shabat, [data-papel], a[href$='.pdf'], .boton[href='/imprimibles'], .enlace[href='/imprimibles']) { display: none; }
