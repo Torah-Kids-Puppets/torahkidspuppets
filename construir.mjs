@@ -83,7 +83,7 @@ pagina('/proyecto', { titulo: 'El proyecto', desc: 'Quiénes somos, cómo nace u
 /* ---------- Imprimibles ---------- */
 const GRUPOS = [['Bereshit', '1-bereshit'], ['Shemot', '2-shemot'], ['Vayikrá', '3-vayikra'], ['Bamidbar', '4-bamidbar'], ['Devarim', '5-devarim'], ['Fiestas', '6-festividades'], ['Fechas especiales', '7-fechas-especiales']];
 pagina('/imprimibles', { titulo: 'Imprimibles', desc: `${D.cuentas.dibujos} dibujos para colorear en PDF: uno por cada parashá, más las fiestas y fechas especiales. Con español, inglés y hebreo.`, cuerpo: `
-<section class="titulo"><div class="dentro"><h1>Imprime, colorea y platica</h1><p>${D.cuentas.dibujos} dibujos en PDF, con español, inglés y hebreo. Cada uno trae dos hojas: la escena y su palabra.</p></div></section>
+<section class="titulo"><div class="dentro"><h1>Imprime, colorea y platica</h1><p>${D.cuentas.dibujos} dibujos en PDF, con español, inglés y hebreo. Cada uno trae cuatro hojas: la escena, el retrato con su palabra, unir y sopas de letras.</p></div></section>
 <section class="material"><div class="dentro"><nav class="saltos" aria-label="Elegir dibujos">${GRUPOS.map(([n, c]) => `<a href="#${c}">${n}</a>`).join('')}</nav>
 ${GRUPOS.map(([n, c], i) => { const l = D.dibujos.filter((d) => d.grupo === i + 1); return `<section id="${c}"><header><h2>${n}</h2><a class="boton claro" href="${T}/imprimibles/cuadernillo-${c}.pdf" ${fuera}>Los ${l.length} en un PDF</a></header><ul class="dibujos">${l.map((d) => `<li><a href="${T}${d.pdf}" ${fuera}>${img(`/media/mini/${d.id}.webp`, 420, 544)}<strong>${d.nombre}</strong><span>${d.escena}</span></a></li>`).join('')}</ul></section>`; }).join('')}
 </div></section>
