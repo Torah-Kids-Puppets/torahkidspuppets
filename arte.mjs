@@ -19,6 +19,10 @@ await sharp({ create: { width: 180, height: 180, channels: 4, background: '#e2b4
 await sharp(K + 'Gemini_Generated_Image_70dujv70dujv70du.png').resize(1100).webp({ quality: 80 }).toFile(M + 'estudio.webp');
 await sharp(K + 'fila-1-columna-2 (2).png').webp({ quality: 82 }).toFile(M + 'tora.webp');
 await sharp(K + 'Gemini_Generated_Image_vjnq1xvjnq1xvjnq.png').extract({ left: 0, top: 0, width: 3400, height: 1090 }).resize(1800).webp({ quality: 78 }).toFile(M + 'todos.webp');
+// Los dibujos vienen de TKP+.
+import fs from 'node:fs';
+for (const f of fs.readdirSync('public/media/colorear/mini')) fs.copyFileSync(`public/media/colorear/mini/${f}`, `${M}mini/${f}`);
+for (const x of ['noaj', 'shabat', 'beshalaj', 'purim']) fs.copyFileSync(`public/media/colorear/hoja/${x}-2.png`, `${M}hoja/${x}-2.png`);
 for (const x of ['noaj', 'shabat', 'beshalaj', 'purim']) await sharp(`${M}hoja/${x}-2.png`).resize(240).webp({ quality: 74 }).toFile(`${M}hoja/${x}-mini.webp`);
 // Los escenarios donde se graba. La cocina se recorta para dejar fuera las cajas de otras marcas.
 const P = '../';

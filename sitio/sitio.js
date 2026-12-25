@@ -20,6 +20,17 @@ if (ds) {
   }
 }
 
+/* De viernes a la salida de Shabat, la semana se viste: ?shabat=vispera o ?shabat=shabat lo enseña cualquier día. */
+if (ds) import('/shabat.js').then(({ fase }) => {
+  const p = new URLSearchParams(location.search).get('shabat');
+  const ver = () => {
+    const f = ['vispera', 'shabat', 'salida'].includes(p) ? p : fase(), h = $('[data-s=saludo]');
+    if (f) document.documentElement.dataset.shabat = f; else delete document.documentElement.dataset.shabat;
+    h.hidden = !f; h.textContent = f === 'salida' ? 'Shavua Tov' : 'Shabat Shalom'; $('[data-s=imprimir]').hidden = f === 'shabat';
+  };
+  ver(); setInterval(ver, 30000);
+}).catch(() => {});
+
 /* Pintar: cada toque llena la zona cerrada por líneas */
 const lienzo = $('#lienzo');
 if (lienzo) {

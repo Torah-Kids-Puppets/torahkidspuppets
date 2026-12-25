@@ -1,6 +1,7 @@
 /* Copia de TKP+ lo que este sitio necesita: cuentas, amigos, parashot por semana, dibujos y series.
    Uso, desde la carpeta tkp-plus:  npx tsx ../torah-kids-puppets/datos.ts  */
 import fs from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import { dibujoDeParasha, dibujos } from '../tkp-plus/src/lib/colorear';
 import { amigos, isoLocal, juegos, parashot, publicados, semana, series, videos, videosDeParasha } from '../tkp-plus/src/lib/datos';
 
@@ -17,4 +18,5 @@ const salida = {
   parashot: parashot.map((p) => ({ n: p.n, nombre: p.nombre, resumen: p.resumen, dibujo: dibujoDeParasha(p.n).id, video: videosDeParasha(p.n).filter((v) => !v.corto)[0]?.id ?? null })),
   series: series.map((s) => ({ id: s.id, titulo: s.titulo })),
 };
+fs.writeFileSync(new URL('./sitio/shabat.js', import.meta.url), stripTypeScriptTypes(fs.readFileSync(new URL('../tkp-plus/src/lib/fase.ts', import.meta.url), 'utf8')).replace(/[ \t]+$/gm, ''));
 const aqui = new URL('./datos.json', import.meta.url); fs.writeFileSync(aqui, JSON.stringify(salida)); console.log(salida.cuentas, semanas.length, semanas.slice(0, 3), salida.series.map((s) => s.id).join());
