@@ -2,7 +2,7 @@
 
 El sitio del proyecto: qué es, cómo se hace, imprimibles, tienda y formas de apoyar. Los videos, la parashá y los juegos viven en [TKP+](https://tkpplus.vercel.app).
 
-Es un sitio estático. Se publica la carpeta `sitio/` tal cual, sin instalar nada.
+Es un sitio estático. Se publica la carpeta `sitio/` tal cual, sin instalar nada. Antes de publicar, Vercel corre `node comprobar.mjs`, que revisa archivos y enlaces; si falla, se queda la versión anterior.
 
 | Para | Qué hacer |
 | --- | --- |

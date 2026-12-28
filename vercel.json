@@ -1,7 +1,7 @@
 {
   "framework": null,
   "installCommand": "",
-  "buildCommand": "",
+  "buildCommand": "node comprobar.mjs",
   "outputDirectory": "sitio",
   "cleanUrls": true,
   "headers": [
